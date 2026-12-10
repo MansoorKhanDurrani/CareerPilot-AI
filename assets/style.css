@@ -1,0 +1,295 @@
+
+/* =========================================
+   CAREERPILOT AI — ENTERPRISE DESIGN SYSTEM
+   Midnight Executive
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #080B10;
+    --sidebar: #0D131B;
+    --surface: #111923;
+    --surface-hover: #172330;
+    --border: #263442;
+
+    --primary: #176B87;
+    --primary-light: #2185A5;
+    --accent: #20B486;
+    --danger: #F07878;
+
+    --text: #E8EEF4;
+    --muted: #8B9AAA;
+
+    --radius: 14px;
+}
+
+/* GLOBAL */
+
+.stApp {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+}
+
+.main .block-container {
+    max-width: 1500px;
+    padding: 2rem 2.5rem 3rem;
+}
+
+h1, h2, h3, h4 {
+    color: var(--text) !important;
+    font-family: 'Inter', sans-serif !important;
+    letter-spacing: -0.5px;
+}
+
+p, label {
+    color: var(--text);
+}
+
+/* SIDEBAR */
+
+section[data-testid="stSidebar"] {
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+}
+
+section[data-testid="stSidebar"] > div {
+    padding-top: 1.5rem;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    color: var(--muted) !important;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    color: var(--text) !important;
+}
+
+/* BRAND */
+
+.brand-title {
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.brand-subtitle {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* TOP BAR */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    margin-bottom: 26px;
+}
+
+.topbar-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.topbar-title {
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+/* SECTION HEADERS */
+
+.section-heading {
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 700;
+    margin: 25px 0 15px;
+    letter-spacing: -0.3px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: -9px;
+    margin-bottom: 18px;
+}
+
+/* KPI CARDS */
+
+.metric-card {
+    background: linear-gradient(145deg, #131E2A, #0F1721);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    min-height: 150px;
+    transition: all 0.22s ease;
+}
+
+.metric-card:hover {
+    border-color: var(--primary);
+    background: var(--surface-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.metric-value {
+    color: var(--text);
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-top: 13px;
+}
+
+.metric-caption {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+/* CONTENT PANELS */
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+}
+
+/* BUTTONS */
+
+.stButton > button {
+    background: var(--primary);
+    color: white;
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    min-height: 40px;
+    padding: 0 17px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    background: var(--primary-light);
+    border-color: var(--primary-light);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.stDownloadButton > button {
+    background: var(--accent);
+    color: #06120F;
+    border: 1px solid var(--accent);
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+/* INPUTS */
+
+.stTextInput input,
+.stSelectbox div[data-baseweb="select"] > div {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+}
+
+.stTextInput input:focus {
+    border-color: var(--primary-light);
+}
+
+/* DATA TABLE */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* EXPANDERS */
+
+[data-testid="stExpander"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+/* CHARTS */
+
+[data-testid="stPlotlyChart"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+}
+
+/* DIVIDERS */
+
+hr {
+    border-color: var(--border);
+}
+
+/* CAPTIONS */
+
+.stCaption {
+    color: var(--muted);
+}
+
+/* ALERTS */
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+/* LINKS */
+
+a {
+    color: var(--accent) !important;
+}
+
+/* HIDE STREAMLIT BRANDING */
+
+#MainMenu {
+    visibility: hidden;
+}
+
+footer {
+    visibility: hidden;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #344454;
+    border-radius: 10px;
+}

@@ -1,0 +1,33 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Local data
+data/*.csv
+data/*.db
+
+# Backup and temporary files
+*_backup.py
+*_backup.css
+html_test.py
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and tool settings
+.vscode/
+.agents/
+.claude/
+
+# OS files
+.DS_Store
+Thumbs.db
