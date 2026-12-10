@@ -435,6 +435,24 @@ urgent = len(
     ]
 )
 
+# ---------------- APPLICATION STATUS METRICS ----------------
+
+status_series = (
+    filtered_df["applicationStatus"]
+    .fillna("Pending")
+    .astype(str)
+    .str.strip()
+    .replace("", "Pending")
+    .str.lower()
+)
+
+pending_count = (status_series == "pending").sum()
+applied_count = (status_series == "applied").sum()
+interview_count = (status_series == "interview").sum()
+rejected_count = (status_series == "rejected").sum()
+offer_count = (status_series == "offer received").sum()
+
+
 
 # ---------------- OVERVIEW PAGE ----------------
 
@@ -456,10 +474,38 @@ if page == "Overview":
     with m3:
         metric_card("◎", "AVERAGE AI MATCH", f"{avg_score:.1f}%", "Candidate compatibility")
 
+    
     with m4:
         metric_card("◷", "URGENT APPLICATIONS", urgent, "Deadlines within 3 days")
 
     st.write("")
+
+    # ---------------- APPLICATION STATUS ANALYTICS ----------------
+
+    section_heading(
+        "Application Status Analytics",
+        "Track the progress of your internship applications."
+    )
+
+    s1, s2, s3, s4, s5 = st.columns(5, gap="medium")
+
+    with s1:
+        metric_card("◷", "PENDING", pending_count, "Awaiting submission")
+
+    with s2:
+        metric_card("✓", "APPLIED", applied_count, "Applications submitted")
+
+    with s3:
+        metric_card("◎", "INTERVIEWS", interview_count, "Interview stage")
+
+    with s4:
+        metric_card("×", "REJECTED", rejected_count, "Unsuccessful applications")
+
+    with s5:
+        metric_card("★", "OFFERS RECEIVED", offer_count, "Successful applications")
+
+    st.write("")
+
 
     chart_left, chart_right = st.columns(2, gap="large")
 
@@ -594,6 +640,71 @@ if page == "Overview":
 
         
         st.write("")
+
+    # ---------------- STATUS DISTRIBUTION CHART ----------------
+
+    section_heading(
+        "Application Status Distribution",
+        "Visual breakdown of your application progress."
+    )
+
+    if not filtered_df.empty:
+
+        status_chart_df = (
+            status_series.value_counts()
+            .rename_axis("Status")
+            .reset_index(name="Applications")
+        )
+
+        status_chart_df["Status"] = (
+            status_chart_df["Status"].str.title()
+        )
+
+        fig3 = px.pie(
+            status_chart_df,
+            names="Status",
+            values="Applications",
+            hole=0.70,
+            color="Status",
+            color_discrete_map={
+                "Pending": "#64748B",
+                "Applied": "#176B87",
+                "Interview": "#20B486",
+                "Rejected": "#F07878",
+                "Offer Received": "#D6A84F"
+            }
+        )
+
+        fig3.update_traces(
+            textposition="outside",
+            textinfo="percent+label",
+            hovertemplate=(
+                "<b>%{label}</b><br>"
+                "Applications: %{value}<br>"
+                "Share: %{percent}"
+                "<extra></extra>"
+            ),
+            marker=dict(
+                line=dict(
+                    color="#111923",
+                    width=3
+                )
+            )
+        )
+
+        style_chart(fig3)
+
+        st.plotly_chart(
+            fig3,
+            use_container_width=True,
+            config={"displayModeBar": False}
+        )
+
+    else:
+        st.info("No application data available.")
+
+    st.write("")
+
 
     section_heading(
         "Recent Applications",
