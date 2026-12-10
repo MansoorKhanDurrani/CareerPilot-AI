@@ -811,9 +811,94 @@ elif page == "Applications":
         hide_index=True
     )
 
+    
+    st.write("")
+
+    # ---------------- APPLICATION DETAILS ----------------
+
+    section_heading(
+        "Application Details",
+        "Explore the complete information and AI assessment of an application."
+    )
+
+    if not applications_df.empty:
+
+        application_ids = applications_df["id"].astype(int).tolist()
+
+        selected_app_id = st.selectbox(
+            "Select an application",
+            options=application_ids,
+            format_func=lambda app_id: (
+                f"{applications_df.loc[applications_df['id'] == app_id, 'company'].iloc[0]}"
+                f" | "
+                f"{applications_df.loc[applications_df['id'] == app_id, 'jobTitle'].iloc[0]}"
+                f" (ID: {app_id})"
+            ),
+            key="application_details_selector"
+        )
+
+        selected_app = applications_df[
+            applications_df["id"] == selected_app_id
+        ].iloc[0]
+
+        details_col1, details_col2 = st.columns(2, gap="large")
+
+        with details_col1:
+
+            st.markdown("### Application Information")
+
+            st.write("**Company:**", selected_app["company"])
+            st.write("**Job Title:**", selected_app["jobTitle"])
+            st.write("**Job URL:**", selected_app["jobUrl"])
+            st.write("**Days to Deadline:**", selected_app["daysToDeadline"])
+            st.write("**Priority:**", selected_app["priority"])
+            st.write("**Current Status:**", selected_app["applicationStatus"])
+
+        with details_col2:
+
+            st.markdown("### AI Assessment")
+
+            st.metric(
+                "AI Compatibility Score",
+                f"{selected_app['match_score']}%"
+                if pd.notna(selected_app["match_score"])
+                else "Not Available"
+            )
+
+            st.write(
+                "**Original Skill Match:**",
+                selected_app["skillMatchScore"]
+            )
+
+            st.write(
+                "**Recommendation:**",
+                selected_app["recommendation"]
+            )
+
+        st.write("")
+
+        skills_col1, skills_col2 = st.columns(2, gap="large")
+
+        with skills_col1:
+
+            st.markdown("### Matching Skills")
+            st.write(selected_app["matching_skills"])
+
+        with skills_col2:
+
+            st.markdown("### Missing Skills")
+            st.write(selected_app["missing_skills"])
+
+        st.markdown("### AI Explanation")
+        st.info(selected_app["explanation"])
+
+    else:
+        st.info("No application details available.")
+
     st.write("")
 
     # ---------------- APPLICATION STATUS TRACKING ----------------
+
 
     section_heading(
         "Application Status Tracking",
